@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Календарь</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* Таблица с границами */
+        .table td, .table th {
+            border: 1px solid black;
+        }
+
+        /* Таблица без границ */
+        .weekends td, .weekends th {
+            border: none;
+        }
+
+        /* Выделение выходных */
+        .weekends .weekend {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Список дней */
+        .day-list {
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .day-list li {
+            padding: 5px;
+        }
+
+        .day-list .weekend {
+            color: red;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<h1>{{ monthName }} {{ year }}</h1>
+
+{% if format == 'list' %}
+
+    <h2>Календарь списком</h2>
+
+    <ul class="day-list">
+
+        {% for day in days %}
+
+            <li class="{{ day.isWeekend ? 'weekend' : '' }}">
+                {{ day.number }} — {{ day.weekday }}
+            </li>
+
+        {% endfor %}
+
+    </ul>
+
+{% else %}
+
+    {% if format == 'weekends' %}
+        <h2>Календарь с выделением выходных</h2>
+    {% else %}
+        <h2>Календарь в таблице</h2>
+    {% endif %}
+
+    <table class="{{ format }}">
+
+        <thead>
+        <tr>
+            {% for weekday in weekdays %}
+                <th>{{ weekday }}</th>
+            {% endfor %}
+        </tr>
+        </thead>
+
+        <tbody>
+
+        {% for week in weeks %}
+
+            <tr>
+
+                {% for day in week %}
+
+                    {% if day is not null %}
+
+                        <td class="{{
+                        format == 'weekends' and day.isWeekend
+                        ? 'weekend'
+                        : ''
+                        }}">
+                            {{ day.number }}
+                        </td>
+
+                    {% else %}
+
+                        <td></td>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+{% endif %}
+
+</body>
+</html>
