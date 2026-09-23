@@ -1,0 +1,3 @@
+calendar:
+    resource: ../CalendarController.php
+    type: attribute
